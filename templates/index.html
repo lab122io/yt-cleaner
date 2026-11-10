@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f7f1">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <title>spamshield. — Keep the conversation. Cut the noise.</title>
+  <meta name="description" content="YouTube comment detection built for manual review. Three clear modes, four-video batches, and no automatic moderation.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <script defer src="{{ url_for('static', filename='main.js') }}"></script>
+</head>
+<body>
+  <div class="concept-bar"><span class="pulse-dot"></span> SPAMSHIELD <span class="bar-separator">·</span> HUMAN REVIEW FIRST</div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="spamshield. home">
+      <svg viewBox="0 0 32 32" width="29" height="29" fill="none" aria-hidden="true"><path d="M16 2.7 27 7v8.2c0 7.2-4.4 11.5-11 14.1C9.4 26.7 5 22.4 5 15.2V7L16 2.7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m10.3 15.7 4 4.1 7.6-8.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>spamshield<span class="brand-point">.</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#product">Product</a><a href="#pricing">Pricing</a><a href="#approach">Our approach</a>
+    </nav>
+    <a class="nav-cta" href="#workspace" data-open-workspace>Explore the UI <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero wide-container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="section-kicker"><span></span> A BETTER WAY TO MODERATE</div>
+        <h1 id="hero-title">Keep the <em>conversation.</em><br>Cut the noise<span class="lime-period">.</span></h1>
+        <p>Your comment section deserves more than a delete button. Detect suspicious activity, see the reasoning, and stay in control of every decision.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="#workspace" data-open-workspace>Open interactive preview <span aria-hidden="true">↗</span></a>
+          <a class="link-arrow" href="#approach">See how it works <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-footnote"><span></span> HUMAN REVIEW FIRST. ALWAYS.</div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of the SpamShield scan report">
+        <div class="report-window">
+          <div class="report-titlebar"><span class="traffic-dots"><i></i><i></i><i></i></span><span>spamshield / workspace</span><span class="preview-status">● REVIEW MODE</span></div>
+          <div class="report-content">
+            <div class="tiny-eyebrow">SCAN REPORT</div>
+            <div class="report-heading">Make sense of<br>the comment noise.</div>
+            <div class="report-metrics">
+              <div><small>COMMENTS FETCHED</small><strong>{{ scan_info.counts.fetched if scan_info and scan_info.counts else 19 }}</strong></div>
+              <div><small>FLAGGED FOR REVIEW</small><strong>{{ flagged_count if scan_info else 10 }}</strong></div>
+              <div><small>OWNER EXCLUDED</small><strong>{{ scan_info.counts.owner_excluded if scan_info and scan_info.counts else '04' }}</strong></div>
+            </div>
+            <div class="report-list-head"><span>FLAGGED COMMENTS</span><span>DETECTION REASONS</span></div>
+            {% if results %}
+              {% for r in results | selectattr('flagged') | list %}{% if loop.index <= 3 %}
+                <div class="report-comment"><span class="comment-initial">{{ (r.author or 'C')[:1] | upper }}</span><span class="report-author"><strong>{{ r.author | truncate(20) }}</strong><small>{{ r.text | truncate(34) }}</small></span><span class="reason-pill">REVIEW</span></div>
+              {% endif %}{% endfor %}
+            {% else %}
+              <div class="report-comment"><span class="comment-initial peach">CL</span><span class="report-author"><strong>@creatorreview</strong><small>“Check my bio for details...”</small></span><span class="reason-pill">PHRASE MATCH</span></div>
+              <div class="report-comment"><span class="comment-initial lilac">VH</span><span class="report-author"><strong>@hello_north</strong><small>“Hi” · repeated by author</small></span><span class="reason-pill">EXACT REPEAT</span></div>
+              <div class="report-comment"><span class="comment-initial mint">KC</span><span class="report-author"><strong>@cleanstudio</strong><small>“Contact me on Telegram...”</small></span><span class="reason-pill">RULE MATCH</span></div>
+            {% endif %}
+            <div class="preview-caveat">{{ 'LATEST SESSION · LIVE SCAN DATA' if scan_info else 'ILLUSTRATIVE VIEW · PRIOR LOCAL TEST TOTALS' }}</div>
+          </div>
+        </div>
+        <div class="report-callout"><span>NOTHING AUTOMATIC.</span><strong>INTENTIONALLY.</strong></div>
+        <div class="hero-aside">YOUR CHANNEL.<br>YOUR CALL.</div>
+      </div>
+    </section>
+
+    <div class="steps-band" aria-label="Our three-step principle">
+      <div><small>01</small><strong>Detect with context</strong></div>
+      <div><small>02</small><strong>Review at your pace</strong></div>
+      <div><small>03</small><strong>Act on your terms</strong></div>
+    </div>
+
+    <section class="product-section wide-container" id="product" aria-labelledby="product-title">
+      <div class="section-kicker"><span></span> THE WORKSPACE</div>
+      <div class="section-headline"><h2 id="product-title">Everything you need.<br><em>Nothing in your way.</em></h2><p>Purpose-built for creators who want smarter filtering without handing over the keys to their community.</p></div>
+      <div class="feature-cards" id="detects">
+        <a class="feature-card feature-dark" href="#workspace" data-open-workspace data-set-profile="normal">
+          <span class="feature-count">01 / NORMAL</span>
+          <svg class="feature-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="16" stroke="currentColor" stroke-width="1.8"/><circle cx="28" cy="28" r="8" stroke="currentColor" stroke-width="1.8"/><circle cx="28" cy="28" r="2" fill="currentColor"/><path d="M28 4v8M28 44v8M4 28h8M44 28h8" stroke="currentColor" stroke-width="1.8"/></svg>
+          <h3>Search with precision.<br>Skip the guesswork.</h3>
+          <p>Find comments that match the custom text you enter. One clear rule, easy to understand.</p>
+          <div class="feature-bottom"><span>CUSTOM TEXT MATCH</span><span aria-hidden="true">↗</span></div>
+        </a>
+        <a class="feature-card feature-lime" href="#workspace" data-open-workspace data-set-profile="advanced">
+          <span class="feature-count">02 / ADVANCED</span>
+          <svg class="feature-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true"><rect x="8" y="15" width="23" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="25" y="31" width="23" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m27 26 5 5" stroke="currentColor" stroke-width="1.8"/></svg>
+          <h3>Catch the<br>repeat offenders.</h3>
+          <p>Same-account duplicate comments, repeated words and lines, plus a trusted-author safeguard.</p>
+          <div class="feature-bottom"><span>REPETITIONS + TRUST</span><span aria-hidden="true">↗</span></div>
+        </a>
+        <a class="feature-card feature-stone" href="#workspace" data-open-workspace data-set-profile="pro">
+          <span class="feature-count">03 / PRO</span>
+          <svg class="feature-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true"><rect x="14" y="9" width="28" height="38" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m20 22 4 4 7-8M20 35h16" stroke="currentColor" stroke-width="1.8"/></svg>
+          <h3>All the signals.<br>You make the call.</h3>
+          <p>Original Auto-Smart and Sensitive-Smart, curated lists, custom rules, repeats and thread signals.</p>
+          <div class="feature-bottom"><span>COMBINED DETECTION</span><span aria-hidden="true">↗</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="approach-section" id="approach" aria-labelledby="approach-title">
+      <div class="wide-container approach-grid">
+        <div><div class="section-kicker bright"><span></span> DIFFERENT BY DESIGN</div><h2 id="approach-title">Powerful detection.<br><em>A very human</em><br>final say.</h2><p>The workflow is deliberate. Small scan batches. Clear explanations. A pause for review. Because the best moderation system leaves the final decision to you.</p><a class="btn btn-dark-outline" href="#workspace" data-open-workspace>Try the workflow <span aria-hidden="true">↗</span></a></div>
+        <div class="process-list">
+          <div><small>01</small><span><strong>Connect your channel</strong><p>Link your YouTube channel through the existing Google authorization flow when you’re ready.</p></span><span aria-hidden="true">↗</span></div>
+          <div><small>02</small><span><strong>Scan just four videos</strong><p>You initiate each batch. The system does not move on by itself.</p></span><span aria-hidden="true">↗</span></div>
+          <div><small>03</small><span><strong>Inspect the evidence</strong><p>Review flagged comments, detection reasons, duplicates and trusted-author exclusions.</p></span><span aria-hidden="true">↗</span></div>
+          <div><small>04</small><span><strong>Decide what happens next</strong><p>Manually confirm moderation, finish review, then choose whether to scan the next four.</p></span><span aria-hidden="true">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-section wide-container" id="evidence">
+      <div class="proof-copy"><div class="section-kicker"><span></span> BUILT ON REAL PRODUCT WORK</div><h2>Not a vanity metric.<br><em>A real local test.</em></h2><p>These figures come from the last successfully documented local test described in the supplied project brief. They are not production performance statistics or independent verification.</p></div>
+      <div class="proof-report"><div class="proof-top"><span>● LAST REPORTED LOCAL TEST</span><span aria-hidden="true">↗</span></div><div class="proof-number">19 <span>comments<br>fetched</span></div><div class="proof-item"><span>Eligible for filtering</span><b>15</b></div><div class="proof-item"><span>Flagged by rules</span><b>10</b></div><div class="proof-item"><span>Channel-owner comments excluded</span><b>04</b></div><small>No moderation actions were performed in that test.</small></div>
+    </section>
+
+
+    <section class="pricing-section wide-container" id="pricing" aria-labelledby="pricing-title">
+      <div class="section-kicker"><span></span> ACCESS BY SUBSCRIPTION OR INVITATION</div>
+      <div class="section-headline"><h2 id="pricing-title">Choose your signal.<br><em>Purchase through WhatsApp.</em></h2>
+        <p>Talk to us about pricing before paying. Manual activation only: no payment is taken on this website. Sign in using Firebase first so we can activate the correct account.</p></div>
+      <div class="pricing-grid">
+        <article class="pricing-card"><span class="pricing-tag">01 / NORMAL</span><h3>Normal</h3><p>Custom text matching for public videos and your own connected channel.</p><strong>Price on request</strong><a class="btn btn-outline" href="{{ url_for('purchase',plan='normal') }}">Ask to purchase ↗</a></article>
+        <article class="pricing-card"><span class="pricing-tag">02 / ADVANCED</span><h3>Advanced</h3><p>Normal plus repetition detection and manual trusted-creator controls.</p><strong>Price on request</strong><a class="btn btn-outline" href="{{ url_for('purchase',plan='advanced') }}">Ask to purchase ↗</a></article>
+        <article class="pricing-card"><span class="pricing-tag">03 / PRO</span><h3>Pro</h3><p>Combined detection with Auto-Smart, Sensitive-Smart and special rules.</p><strong>Price on request</strong><a class="btn btn-dark" href="{{ url_for('purchase',plan='pro') }}">Ask to purchase ↗</a></article>
+      </div>
+      <p class="hint">Invited creator? <a href="{{ url_for('purchase',plan='trial') }}">Request a manually approved trial</a>. No automatic trial access and no password sharing. {% if not whatsapp_enabled %}Sales link not yet configured; add it to your private <code>.env</code> when ready.{% endif %}</p>
+    </section>
+
+    <section class="cta-section wide-container"><div class="section-kicker"><span></span> SEE THE CONCEPT IN ACTION</div><div class="cta-row"><h2>Your comments.<br><em>Your call.</em></h2><a class="btn btn-lime" href="#workspace" data-open-workspace>Enter the workspace <span aria-hidden="true">↗</span></a></div></section>
+
+    <details id="workspace" class="workspace-reveal wide-container" {% if scan_info or queue_status or account %}open{% endif %}>
+      <summary><span><small>THE INTERACTIVE WORKSPACE</small><strong>Scan, review, and manage trusted creators.</strong></span><span class="workspace-open-text">Open / close workspace <span aria-hidden="true">↗</span></span></summary>
+      <div class="workspace-body">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}<div role="status" class="alert {{ category }}">{{ message }}</div>{% endfor %}
+        {% endwith %}
+        {% if not engine_state[0] %}<div class="alert error"><strong>SpamShield detection engine not configured:</strong> {{ engine_state[1] }} Configure <code>THIOJOE_PATH</code> for Normal and Pro detection. Advanced repetition analysis can run independently.</div>{% endif %}
+        <div class="workspace-title"><div><div class="section-kicker"><span></span> CREATOR WORKSPACE</div><h2>Make sense of<br><em>the comment noise.</em></h2></div><span class="workspace-environment">{{ 'PUBLIC DOMAIN' if release_mode == 'public' else 'LOCAL ACCESS' }}</span></div>
+        {% if account %}<div class="membership-status"><strong>{{ account.email }} · {% if membership.active %}{{ membership.plan | title }} {{ membership.kind }} access{% else %}No active subscription or trial{% endif %}</strong><p>{% if membership.active %}Expires {{ membership.expires_at[:10] }} (UTC) · {{ membership.scans_remaining }} / {{ membership.daily_limit }} scan credits remaining today.{% else %}Contact us through <a href="#pricing">Pricing</a> to purchase or request an invitation. You may sign in before paying, but scanning is locked until activation.{% endif %} {% if is_admin %}<a href="{{ url_for('admin_dashboard') }}">Owner dashboard ↗</a>{% endif %}</p></div>{% endif %}
+        <div class="dashboard-metrics"><div><small>COMMENTS FETCHED</small><strong>{{ scan_info.counts.fetched if scan_info and scan_info.counts else 0 }}</strong><span>{{ scan_info.counts.eligible if scan_info and scan_info.counts else 0 }} eligible</span></div><div><small>FLAGGED FOR REVIEW</small><strong>{{ flagged_count }}</strong><span>Review only · no auto action</span></div><div><small>HELD IN SESSION</small><strong>{{ results | selectattr('held') | list | length }}</strong><span>Manual actions only</span></div></div>
+
+        <div class="work-grid" id="connect">
+          <section class="work-panel"><div class="work-panel-head"><span>01 / CHANNEL</span><h3>Connect your channel.</h3><p>Firebase account sign-in and YouTube channel authorization are separate. Connecting YouTube is optional for read-only public video scans.</p></div>
+            {% if not account %}<div class="connection"><div class="round-icon">G</div><h4>Sign in to continue</h4><p>Authenticate with Firebase Authentication before scanning public videos. YouTube connection is not required for read-only scans.</p>{% if firebase_ready %}<a class="btn btn-dark" href="{{ url_for('login') }}">Sign in with Firebase ↗</a>{% else %}<div class="inline-notice">Configure the Firebase Web App and Admin credentials in <code>.env</code>.</div>{% endif %}</div>
+            {% elif not channel %}<div class="connection"><div class="round-icon">▶</div><h4>Welcome, {{ account.name }}</h4><p>Signed in as {{ account.email }}. Read-only public scanning works without YouTube connection once your plan is active. Connect your own channel only for manual moderation.</p>{% if membership.active %}<a class="btn btn-dark" href="{{ url_for('connect_channel') }}">Connect YouTube for moderation ↗</a>{% else %}<a href="#pricing">Request plan or trial ↗</a>{% endif %}<p class="hint">Requires the <code>youtube.force-ssl</code> permission.</p></div>
+            {% else %}<div class="connected"><span class="channel-avatar">▶</span><div><span class="status-text">● CHANNEL CONNECTED</span><h4>{{ channel.title }}</h4><p>{{ channel.id }}</p></div></div><p class="hint">Signed in as {{ account.email }}. Your connected channel may be moderated manually. Other public videos are read-only.</p><form method="post" action="{{ url_for('disconnect') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn btn-outline" type="submit">Disconnect channel ↗</button></form>{% endif %}
+            {% if account %}<form class="logout" method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="plain-button" type="submit">Sign out of website ↗</button></form>{% endif %}
+          </section>
+          <section class="work-panel" id="scan"><div class="work-panel-head"><span>02 / DETECTION</span><h3>Choose your signal.</h3><p>Only three modes. The backend decides exactly which checks each mode runs.</p></div>
+            <form id="scan-form" method="post" action="{{ url_for('scan') }}">
+              <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+              <fieldset class="mode-picker"><legend class="form-label">Detection type</legend>
+                <label class="mode-choice"><input type="radio" name="profile" value="normal" {% if selected_options.get('profile') == 'normal' %}checked{% endif %}><span><b>Normal</b><small>Custom text search</small></span></label>
+                <label class="mode-choice"><input type="radio" name="profile" value="advanced" {% if selected_options.get('profile') == 'advanced' %}checked{% endif %} {% if membership.active and membership.plan == 'normal' %}disabled{% endif %}><span><b>Advanced</b><small>Repetitions + trust</small></span></label>
+                <label class="mode-choice"><input type="radio" name="profile" value="pro" {% if selected_options.get('profile', 'pro') == 'pro' %}checked{% endif %} {% if membership.active and membership.plan != 'pro' %}disabled{% endif %}><span><b>Pro</b><small>Auto-Smart + all rules</small></span></label>
+              </fieldset>
+              <div class="profile-config" data-profile-config="normal" hidden><label for="normal-text">Text to search for</label><input type="text" id="normal-text" name="normal_text" placeholder="Example: check my bio" maxlength="150" value="{{ selected_search if selected_options.get('profile') == 'normal' else '' }}"><p>Only matching text is flagged. No duplicate or Auto-Smart pass.</p></div>
+              <div class="profile-config" data-profile-config="advanced" hidden><div class="config-info"><b>Repetition detection is ready.</b><p>Exact same-account comments across videos/batches, repeated lines and adjacent repeated words. Trusted authors are excluded. No Auto-Smart or scam-list pass.</p></div></div>
+              <div class="profile-config" data-profile-config="pro"><div class="config-info"><b>Combined detection enabled.</b><p>Original Auto-Smart + Sensitive-Smart, special lists, custom rules, exact repeats, repeated lines/words, and conservative reply-thread signals. Original upstream full thread/repost analysis is not claimed.</p></div><label for="pro-keywords">Optional custom comment terms</label><textarea id="pro-keywords" name="pro_keywords" rows="2" maxlength="2200" placeholder="telegram, check bio, promotion">{{ selected_options.get('keywords',[]) | join(', ') }}</textarea><label for="pro-usernames">Optional username phrases</label><input type="text" id="pro-usernames" name="pro_usernames" maxlength="2200" placeholder="imposter, giveaway bot" value="{{ selected_options.get('usernames',[]) | join(', ') }}"><label for="pro-author-ids">Optional blocked channel IDs</label><input type="text" id="pro-author-ids" name="pro_author_ids" maxlength="2200" placeholder="UC..." value="{{ selected_options.get('author_ids',[]) | join(', ') }}"></div>
+              <label for="video">Video URL or ID <span class="label-muted">(for single-video scan)</span></label><input id="video" name="video" placeholder="https://www.youtube.com/watch?v=..." maxlength="300">
+              <div class="button-row"><button class="btn btn-dark" type="submit" data-scan-single {% if not account or not membership.active or (not public_api_enabled and not channel) %}disabled title="Sign in, activate a plan, and configure the public YouTube API key"{% endif %}>Scan this video ↗</button><button class="btn btn-outline" type="submit" formaction="{{ url_for('channel_start') }}" data-scan-channel {% if not channel or queue_status or not membership.active %}disabled title="An active plan, connected channel and empty queue are required"{% endif %}>Create 4-video queue ↗</button></div>
+              <p class="hint">Up to {{ max_comments }} recent published comments/replies per video. Public scans require a server-side API key and are read-only. Moderation is restricted to your own connected channel. No automatic moderation.</p>
+            </form>
+            {% if account and membership.active %}<div class="demo-area"><span class="minor-heading">OFFLINE TESTS · NEVER MODERATE YOUTUBE</span><div class="button-row"><form method="post" action="{{ url_for('demo') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="mode" value="AutoSmart"><button class="btn btn-outline" type="submit" {% if not engine_state[0] %}disabled{% endif %}>Test Auto-Smart demo</button></form>{% if is_admin %}<form method="post" action="{{ url_for('engine_self_test') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn btn-outline" type="submit" {% if not engine_state[0] %}disabled{% endif %}>Test original Text filter</button></form>{% endif %}</div></div>{% endif %}
+          </section>
+        </div>
+
+        <section class="work-panel full-panel" id="channel-queue"><div class="work-panel-head"><span>03 / THE MANUAL BATCH WORKFLOW</span><h3>Four videos. Then a real review.</h3><p>Later batches never begin without your explicit click and review confirmation.</p></div>
+          {% if queue_status %}
+            <div class="inline-notice"><strong>Batch {{ queue_status.batch_number }} · {{ queue_status.state | upper }}</strong> · {{ queue_status.completed }} videos processed / {{ queue_status.discovered }} discovered {% if queue_status.expected %}(playlist estimate: {{ queue_status.expected }}){% endif %} · {{ queue_status.flagged_total }} flagged. {% if queue_status.retro_count %}<strong>{{ queue_status.retro_count }} older comments newly matched duplicates.</strong>{% endif %}</div>
+            {% if queue_status.state == 'ready' %}<form method="post" action="{{ url_for('channel_scan_next') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn btn-dark" type="submit">{{ 'Scan First 4 Videos ↗' if queue_status.batch_number == 0 else 'Scan Next 4 Videos ↗' }}</button></form>
+            {% elif queue_status.state == 'scanning' %}<div class="inline-notice">Only the selected batch can continue automatically. The next batch requires a separate manual action.</div><div class="table-wrap"><table><thead><tr><th>Video</th><th>Status</th><th>Fetched</th></tr></thead><tbody>{% for v in queue_status.videos %}<tr><td>{{ v.title }}</td><td>{{ v.status }}</td><td>{{ v.fetched }}</td></tr>{% endfor %}</tbody></table></div>
+              {% if scan_pause %}<div class="alert error">Scan paused: {{ scan_pause }}</div><form method="post" action="{{ url_for('channel_resume') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn btn-outline" type="submit">Retry current video</button></form>
+              {% else %}<form method="post" action="{{ url_for('channel_process_one') }}" id="scan-one-auto"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn btn-dark" type="submit">Continue selected batch · 1 video ↗</button></form>{% endif %}
+              <form method="post" action="{{ url_for('channel_recover') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="plain-button" type="submit">Recover interrupted scan after 15 minutes ↗</button></form>
+            {% elif queue_status.state == 'review' %}<div class="inline-notice"><strong>Scanning stopped. Review batch {{ queue_status.batch_number }}.</strong> No comments have been automatically held or deleted.</div>
+              <div class="table-wrap"><table><thead><tr><th>Video</th><th>Status</th><th>Fetched</th></tr></thead><tbody>{% for v in queue_status.videos %}<tr><td>{{ v.title }}</td><td>{{ v.status }}{% if v.error %} — {{ v.error }}{% endif %}</td><td>{{ v.fetched }}{% if v.truncated %} · limit reached{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+              {% if queue_status.rows %}<form method="post" action="{{ url_for('channel_hold') }}" id="channel-hold-form"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><div class="table-wrap scroll-table"><table><thead><tr><th>Select</th><th>Author / comment</th><th>Reason</th><th>Status</th></tr></thead><tbody>
+                {% for r in queue_status.rows %}<tr><td>{% if r.flagged %}<input class="check" type="checkbox" name="ids" value="{{ r.comment_id }}" aria-label="Select comment {{ r.comment_id }}">{% endif %}</td><td><strong>{{ r.author }}</strong><small class="table-meta">{{ r.video_id }}{% if r.retro_pending %} · Older batch, new repeat{% endif %}</small><p class="comment-text">{{ r.body }}</p>{% if r.author_id and r.author_id != channel.id %}<button class="mini-action" type="submit" form="trust-author-form" name="author_id" value="{{ r.author_id }}">+ Trust this author</button>{% endif %}</td><td>{{ r.reason }}</td><td><span class="status {{ 'held' if r.held else ('suspect' if r.flagged else 'okay') }}">{{ 'Held' if r.held else ('Flagged' if r.flagged else 'Not flagged') }}</span></td></tr>{% endfor %}
+              </tbody></table></div>{% if queue_status.review_count %}<div class="moderation-actions"><label for="queue-confirm">Optional manual HOLD: select 1–50 flagged comments and type HOLD.</label><input name="confirm" id="queue-confirm" placeholder="HOLD" maxlength="4"><button class="btn btn-dark" type="submit">Hold selected on YouTube ↗</button></div>{% endif %}</form>{% else %}<p>No comments found in this batch.</p>{% endif %}
+              <form method="post" action="{{ url_for('channel_reviewed') }}" class="review-confirm"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><label class="checkbox-label"><input type="checkbox" name="review_complete" value="on" required> I reviewed this batch, including newly flagged older comments.</label><button class="btn btn-lime" type="submit">Mark batch reviewed ↗</button></form>
+            {% else %}<div class="inline-notice">All discoverable videos scanned and the final batch reviewed. No automatic moderation was performed.</div>{% endif %}
+            <form method="post" action="{{ url_for('channel_reset') }}" class="queue-reset"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><label for="reset-confirm">Clear the local queue (type RESET):</label><input id="reset-confirm" name="confirm" placeholder="RESET" maxlength="5"><button class="btn btn-outline" type="submit">Clear local queue</button></form>
+          {% else %}<div class="inline-notice">No channel queue yet. After connecting your own YouTube channel, choose a plan-supported detection level and choose <strong>Create 4-video queue</strong>.</div>{% endif %}
+          <p class="hint">Comment fetching is limited to {{ max_comments }} recent comments/replies per video. Older comments may not be available. Queue state persists in SQLite.</p>
+        </section>
+
+        <section class="work-panel full-panel" id="results"><div class="work-panel-head results-top"><div><span>04 / COMMENT REVIEW</span><h3>The final say stays yours.</h3><p>{% if scan_info %}{{ scan_info.title }} · {{ scan_info.mode }} · {{ scan_info.count }} comments{% else %}No single-video scan has been run yet.{% endif %}</p></div><div class="filters" aria-label="Filter results"><button type="button" class="filter-chip selected" data-filter="all">All ({{ results | length }})</button><button type="button" class="filter-chip" data-filter="flagged">Flagged ({{ flagged_count }})</button><button type="button" class="filter-chip" data-filter="clean">Not flagged</button></div></div>
+          {% if scan_info and scan_info.limited %}<div class="inline-notice">The scan reached the {{ max_comments }}-comment fetch limit. Older comments might not have been retrieved.</div>{% endif %}
+          {% if results %}{% if not session.get('scan_moderatable') %}<div class="inline-notice"><strong>READ-ONLY SCAN.</strong> You can review these public comments but cannot hold or delete them from here. To moderate your own channel, connect it through YouTube authorization.</div>{% endif %}<form method="post" action="{{ url_for('hold') }}" id="moderation-form"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><div class="table-wrap"><table><thead><tr><th>Select</th><th>Author / comment</th><th>Detection</th><th>Status</th></tr></thead><tbody>{% for item in results %}<tr data-status="{{ 'flagged' if item.flagged else 'clean' }}"><td>{% if item.flagged and not demo and session.get('scan_moderatable') %}<input type="checkbox" class="check" name="ids" value="{{ item.id }}" aria-label="Select {{ item.author }} comment">{% endif %}</td><td><strong>{{ item.author }}</strong><small class="table-meta">{{ 'Reply' if item.is_reply else 'Top-level' }} · {{ item.published_at[:10] }}</small><p class="comment-text">{{ item.text }}</p>{% if item.matched_text %}<small class="matched">Matched: {{ item.matched_text }}</small>{% endif %}{% if account and channel and membership.active and membership.plan in ('advanced','pro') and session.get('scan_moderatable') and item.author_id and item.author_id != channel.id %}<button class="mini-action" type="submit" form="trust-author-form" name="author_id" value="{{ item.author_id }}">+ Trust this author</button>{% endif %}</td><td><span class="reason">{{ item.reason }}</span>{% if item.rule_matches and item.rule_matches | join('; ') != item.reason %}<ul class="rule-reasons">{% for rule in item.rule_matches %}<li>{{ rule }}</li>{% endfor %}</ul>{% endif %}</td><td><span class="status {{ 'held' if item.held else ('suspect' if item.flagged else 'okay') }}">{{ 'Held' if item.held else ('Flagged' if item.flagged else ('Excluded' if item.reason in ('Channel owner','Author ID unavailable — skipped') else 'Not flagged')) }}</span></td></tr>{% endfor %}</tbody></table></div><div class="results-footer"><span>A rule match is not proof of spam. Review first.</span>{% if not demo and flagged_count and channel and session.get('scan_moderatable') %}<div class="moderation-actions"><label for="confirm">Select 1–50, then type <b>HOLD</b>:</label><input name="confirm" id="confirm" placeholder="HOLD" maxlength="4"><button class="btn btn-dark" type="submit">Hold selected ↗</button></div>{% endif %}</div></form>
+          {% else %}<div class="empty"><span>☷</span><h4>Your review queue is empty.</h4><p>Connect your channel and scan a video, or run an offline detection test.</p></div>{% endif %}
+        </section>
+
+        {% if account and channel and membership.active and membership.plan in ('advanced','pro') %}
+        <!-- This standalone form is intentionally OUTSIDE any moderation form. -->
+        <form id="trust-author-form" method="post" action="{{ url_for('allowlist_update') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="add"></form>
+        <section class="work-panel full-panel" id="settings"><div class="work-panel-head"><span>05 / TRUSTED CREATORS</span><h3>The people you trust.</h3><p>Trusted creators are excluded from future Advanced and Pro scans. You control the allowlist; it grants no YouTube permissions.</p></div>
+          {% if trusted_authors %}<div class="trusted-list">{% for author_id in trusted_authors %}<form class="trusted-row" method="post" action="{{ url_for('allowlist_update') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="author_id" value="{{ author_id }}"><span><b>Trusted author</b><code>{{ author_id }}</code></span><button class="btn btn-outline" type="submit" name="action" value="remove">Remove ↗</button></form>{% endfor %}</div>{% else %}<div class="inline-notice">No trusted authors yet. Add a channel ID or @handle below, or trust an author from a scan.</div>{% endif %}
+          <form method="post" action="{{ url_for('allowlist_update') }}" class="add-trusted"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="add"><label for="trusted-author">YouTube @handle, channel URL, or UC channel ID</label><div class="inline-form"><input id="trusted-author" name="author_id" placeholder="@creator or youtube.com/@creator or UC..." maxlength="200" required><button class="btn btn-dark" type="submit">Trust author ↗</button></div></form>
+        </section>{% endif %}
+        {% if account %}<section class="work-panel full-panel" id="privacy-controls"><div class="work-panel-head"><span>06 / ACCOUNT CONTROL</span><h3>Your data. Your decision.</h3><p>Delete your stored scan data, trusted creators, and website session. YouTube comments are not changed by this action.</p></div><form method="post" action="{{ url_for('delete_my_data') }}" class="inline-form"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><label for="delete-confirm">Type DELETE:</label><input id="delete-confirm" name="confirm" maxlength="6" placeholder="DELETE" required><button class="btn btn-outline" type="submit">Delete stored account data ↗</button></form><p class="hint">Separately revoke Google access from <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Google Account connections</a>.</p></section>{% endif %}
+      </div>
+    </details>
+  </main>
+
+  <footer class="site-footer wide-container"><a class="brand" href="#top"><svg viewBox="0 0 32 32" width="27" height="27" fill="none" aria-hidden="true"><path d="M16 3 27 7v8c0 7-4.4 11.6-11 14-6.6-2.4-11-7-11-14V7Z" stroke="currentColor" stroke-width="2"/><path d="m10 16 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>spamshield<span class="brand-point">.</span></span></a><span>INDEPENDENT PRODUCT · HUMAN REVIEW FIRST</span><div><a href="{{ url_for('privacy') }}">Privacy</a><a href="{{ url_for('terms') }}">Terms</a><a class="legal-notice-link" href="{{ url_for('open_source_licenses') }}" aria-label="Open-source licenses and copyright notices">Open-source notices</a></div></footer>
+</body>
+</html>

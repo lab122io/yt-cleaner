@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · SpamShield</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body class="legal-page"><header class="legal-header"><a class="brand" href="{{ url_for('index') }}">spamshield<span class="brand-point">.</span></a><a href="{{ url_for('index') }}" class="link-arrow">Back to SpamShield ↗</a></header>
+<main class="legal-content"><h1>Sign in to SpamShield</h1>
+<p>Use your own Google account through Firebase Authentication. This only signs you into SpamShield; it <strong>does not connect or manage your YouTube channel</strong>.</p>
+<button type="button" id="firebase-google-button" class="btn btn-dark">Continue with Google ↗</button>
+<p id="firebase-login-status" role="status" aria-live="polite"></p>
+<p>After signing in, your account starts without a paid plan. Contact us through the plan page to request a verified manual activation or invited trial.</p>
+<p><a href="{{ url_for('privacy') }}">Privacy notice</a> · <a href="{{ url_for('terms') }}">Terms</a></p>
+</main>
+<script type="application/json" id="firebase-web-config">{{ firebase_config | tojson }}</script>
+<input type="hidden" id="login-csrf" value="{{ csrf_token() }}">
+<script type="module" src="{{ url_for('static',filename='firebase_signin.js') }}"></script>
+</body></html>

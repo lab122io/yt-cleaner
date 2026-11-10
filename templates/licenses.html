@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>Open-source notices — SpamShield</title>
+  <meta name="description" content="Open-source copyright and license notices for SpamShield technology.">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static',filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body class="legal-page">
+  <header class="legal-header">
+    <a class="brand" href="{{ url_for('index') }}">spamshield<span class="brand-point">.</span></a>
+    <a class="link-arrow" href="{{ url_for('index') }}">Back to SpamShield ↗</a>
+  </header>
+  <main class="legal-content" id="open-source-notices">
+    <div class="section-kicker"><span></span> LEGAL INFORMATION</div>
+    <h1>Open-source <em>notices.</em></h1>
+    <p class="legal-intro">SpamShield is an independently branded service. Some of its detection technology and supporting software comes from third-party open-source projects. We respect the original authors and their licenses. Their inclusion does not imply any endorsement or affiliation.</p>
+
+    <h2>Original detection technology</h2>
+    <p>SpamShield's server-side detection adapter integrates the <a href="https://github.com/ThioJoe/YT-Spammer-Purge" target="_blank" rel="noopener noreferrer">YT-Spammer-Purge project</a> by ThioJoe and other contributors, licensed under the <a href="{{ url_for('gpl_license_text') }}">GNU General Public License version 3</a>. Original copyrights belong to the respective upstream authors. The original engine is maintained separately from this release package and is supplied through an administrator-configured source checkout.</p>
+    <p>When GPL-covered software is distributed, applicable copyright, license, modification and source-code obligations must be observed. Website-only access to the Python backend does not, by itself, deliver copies of that backend to visitors.</p>
+
+    <h2>Supporting projects and data</h2>
+    <ul>
+      <li><strong>Confusable character processing:</strong> Portions of the original engine incorporate <a href="https://github.com/woodgern/confusables" target="_blank" rel="noopener noreferrer">confusables</a> by Nathan Woodger, copyright © 2019, MIT License. Preserve the MIT notice in the original upstream folder when conveying relevant code.</li>
+      <li><strong>Community spam lists:</strong> <a href="https://github.com/ThioJoe/YT-Spam-Lists" target="_blank" rel="noopener noreferrer">YT-Spam-Lists</a>, copyright © 2021 ThioJoe, MIT License, where used. These data files are maintained separately and must carry their license notices when redistributed.</li>
+      <li><strong>Unicode confusables data:</strong> Unicode, Inc., subject to the applicable <a href="https://www.unicode.org/terms_of_use.html" target="_blank" rel="noopener noreferrer">Unicode terms</a> and source-file notices.</li>
+      <li><strong>Other code and dependencies:</strong> The original upstream source acknowledges code adapted from Egbert Bouman's MIT-licensed <a href="https://github.com/egbertbouman/youtube-comment-downloader" target="_blank" rel="noopener noreferrer">youtube-comment-downloader</a>. Flask, Google SDK libraries, and other Python packages have their own licenses. See the detailed notices file for the current known list and verification limits.</li>
+    </ul>
+
+    <h2>License texts and notices</h2>
+    <p>The full GPL-3.0 text and project-specific notices can be viewed here. The original upstream checkout includes additional file-level notices that must be retained. Separate versions or packaged dependencies may require their own accompanying licenses.</p>
+    <div class="license-links">
+      <a href="{{ url_for('gpl_license_text') }}">GPL-3.0 full text ↗</a>
+      <a href="{{ url_for('third_party_notices') }}">Detailed third-party notices ↗</a>
+    </div>
+    <p class="legal-small">Open-source notices are not a guarantee of compatibility, accuracy or YouTube API approval. The exact installed upstream commit and dependency license inventory must be checked for each commercial deployment or software distribution.</p>
+
+    <div class="copyright-notice">
+      <h2>Rights and warranty</h2>
+      <p>Copyright in the original projects remains with their respective owners. GPL-covered works come without warranty to the extent stated in their license; recipients of copies may redistribute covered works under its conditions. SpamShield branding, website services and customer agreements are separate from the third-party copyright notices.</p>
+      {% if support_email %}
+        <p>Licensing questions: <a href="mailto:{{ support_email }}">{{ support_email }}</a>.</p>
+      {% endif %}
+    </div>
+  </main>
+  <footer class="legal-compact-footer"><a href="{{ url_for('privacy') }}">Privacy</a><a href="{{ url_for('terms') }}">Terms</a><a href="{{ url_for('index') }}">SpamShield</a></footer>
+</body>
+</html>
